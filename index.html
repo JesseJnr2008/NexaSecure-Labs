@@ -1,140 +1,397 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexaSecure Labs | Cybersecurity & AI</title>
+    <meta name="description" content="NexaSecure Labs explores cybersecurity, AI automation and practical technology solutions for a safer digital future.">
+    <meta name="theme-color" content="#07111f">
+    <title>NexaSecure Labs | Cybersecurity, AI & Technology</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg: #07111f;
+            --surface: #0d1b2a;
+            --card: #102338;
+            --cyan: #35d7f2;
+            --text: #f4f8fc;
+            --muted: #a9bacb;
+            --line: rgba(169, 186, 203, .16);
         }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #07111f;
-            color: white;
-            line-height: 1.6;
+            font-family: Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a { color: inherit; }
+
+        .container {
+            width: min(1120px, 88%);
+            margin: 0 auto;
         }
 
         header {
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #0d1b2a;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(7, 17, 31, .92);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
         }
 
-        header h2 {
-            color: #00d4ff;
+        .nav-wrap {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
         }
+
+        .brand {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -.4px;
+        }
+
+        .brand span { color: var(--cyan); }
+
+        nav { display: flex; align-items: center; gap: 28px; }
 
         nav a {
-            color: white;
+            color: var(--muted);
             text-decoration: none;
-            margin-left: 20px;
+            font-size: .94rem;
+            transition: color .2s ease;
         }
+
+        nav a:hover, nav a:focus-visible { color: var(--cyan); }
 
         .hero {
-            text-align: center;
-            padding: 110px 20px;
+            position: relative;
+            overflow: hidden;
+            padding: 112px 0 104px;
+            background:
+                radial-gradient(ellipse at 80% 25%, rgba(0, 190, 220, .16), transparent 36%),
+                radial-gradient(ellipse at 10% 90%, rgba(35, 104, 180, .15), transparent 34%);
         }
 
-        .hero h1 {
-            font-size: 42px;
-            margin-bottom: 20px;
+        .hero-content { max-width: 780px; position: relative; z-index: 1; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--cyan);
+            border: 1px solid rgba(53, 215, 242, .28);
+            background: rgba(53, 215, 242, .07);
+            border-radius: 999px;
+            padding: 7px 13px;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
         }
 
-        .hero span {
-            color: #00d4ff;
+        .eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
         }
+
+        h1 {
+            margin: 25px 0 20px;
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            line-height: 1.08;
+            letter-spacing: -2.5px;
+        }
+
+        h1 span { color: var(--cyan); }
 
         .hero p {
-            max-width: 600px;
-            margin: 0 auto 30px;
-            color: #b8c7d9;
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
         }
 
         .button {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #00d4ff;
-            color: #07111f;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 21px;
+            border-radius: 7px;
+            background: var(--cyan);
+            color: #061321;
             text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
+            font-weight: 800;
+            transition: transform .2s ease, box-shadow .2s ease;
         }
 
-        .services {
-            padding: 60px 8%;
-            text-align: center;
-            background: #0d1b2a;
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(53, 215, 242, .18);
         }
 
-        .services h2 {
-            margin-bottom: 30px;
+        .section { padding: 82px 0; }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 34px;
         }
 
-        .service {
-            display: inline-block;
-            width: 250px;
-            margin: 12px;
-            padding: 25px;
-            background: #15283c;
+        .section-heading .kicker {
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: .78rem;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
+            line-height: 1.2;
+            margin: 9px 0 12px;
+            letter-spacing: -.8px;
+        }
+
+        .section-heading p { color: var(--muted); }
+
+        .focus-section { background: var(--surface); }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: linear-gradient(155deg, rgba(21, 48, 72, .9), rgba(13, 31, 49, .95));
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 27px;
+            min-height: 225px;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(53, 215, 242, .45);
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
             border-radius: 10px;
-            vertical-align: top;
+            color: var(--cyan);
+            background: rgba(53, 215, 242, .1);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 20px;
         }
 
-        footer {
+        .card h3 { font-size: 1.15rem; margin-bottom: 9px; }
+        .card p { color: var(--muted); font-size: .95rem; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-copy p { color: var(--muted); margin-top: 12px; }
+
+        .principles {
+            display: grid;
+            gap: 13px;
+        }
+
+        .principle {
+            padding: 17px 19px;
+            background: rgba(16, 35, 56, .7);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+        }
+
+        .principle strong { display: block; margin-bottom: 3px; }
+        .principle span { color: var(--muted); font-size: .92rem; }
+
+        .closing {
+            padding: 55px 0;
             text-align: center;
-            padding: 25px;
-            color: #b8c7d9;
+            background: linear-gradient(110deg, #0c2438, #0b1b2c);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .closing p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 23px;
+        }
+
+        footer { padding: 25px 0; color: var(--muted); font-size: .88rem; }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+        @media (max-width: 760px) {
+            .hero { padding: 85px 0 78px; }
+            .cards { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .section { padding: 65px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .container { width: min(100% - 36px, 1120px); }
+            .nav-wrap { min-height: 68px; }
+            .brand { font-size: 1.02rem; }
+            nav { gap: 14px; }
+            nav a { font-size: .83rem; }
+            h1 { letter-spacing: -1.5px; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
-
     <header>
-        <h2>NexaSecure Labs</h2>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-        </nav>
+        <div class="container nav-wrap">
+            <a class="brand" href="#home" aria-label="NexaSecure Labs home">NexaSecure <span>Labs</span></a>
+            <nav aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#focus">Our Focus</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
     </header>
 
-    <section class="hero" id="home">
-        <h1>Building a <span>Safer Digital</span> Future</h1>
-        <p>
-            Exploring cybersecurity, technology and AI automation
-            to help businesses build safer and smarter digital experiences.
-        </p>
-        <a href="#services" class="button">Explore Our Services</a>
-    </section>
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="eyebrow">Cybersecurity · AI · Technology</div>
+                    <h1>Building a <span>safer</span> and smarter digital future.</h1>
+                    <p>
+                        NexaSecure Labs is an emerging technology initiative exploring
+                        cybersecurity, intelligent automation and practical digital solutions
+                        that help people and businesses navigate an increasingly connected world.
+                    </p>
+                    <a href="#focus" class="button">Explore what we do</a>
+                </div>
+            </div>
+        </section>
 
-    <section class="services" id="services">
-        <h2>What We Explore</h2>
+        <section class="section focus-section" id="focus">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="kicker">Our areas of focus</span>
+                    <h2>Technology with purpose.</h2>
+                    <p>
+                        We are building knowledge and exploring ideas across three connected
+                        areas of modern technology.
+                    </p>
+                </div>
 
-        <div class="service">
-            <h3>Cybersecurity</h3>
-            <p>Learning about digital security, online protection and security awareness.</p>
-        </div>
+                <div class="cards">
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">⌑</div>
+                        <h3>Cybersecurity</h3>
+                        <p>
+                            Exploring digital safety, security awareness and the principles
+                            that help protect systems, information and people online.
+                        </p>
+                    </article>
 
-        <div class="service">
-            <h3>AI Automation</h3>
-            <p>Exploring ways artificial intelligence can simplify business processes.</p>
-        </div>
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">✳</div>
+                        <h3>AI Automation</h3>
+                        <p>
+                            Learning how artificial intelligence and automation can make
+                            everyday workflows more efficient and useful.
+                        </p>
+                    </article>
 
-        <div class="service">
-            <h3>Technology</h3>
-            <p>Building practical digital solutions through continuous learning and innovation.</p>
-        </div>
-    </section>
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">⌘</div>
+                        <h3>Technology</h3>
+                        <p>
+                            Discovering tools, developing practical skills and experimenting
+                            with ideas that solve real digital challenges.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container about-grid">
+                <div class="about-copy">
+                    <span class="kicker">About NexaSecure Labs</span>
+                    <h2>Curiosity today. Better solutions tomorrow.</h2>
+                    <p>
+                        The digital world creates new opportunities, but it also brings
+                        new challenges. NexaSecure Labs is a space for learning, research
+                        and development at the intersection of security and technology.
+                    </p>
+                    <p>
+                        Our approach is grounded in continuous learning, responsible
+                        innovation and making technology easier to understand.
+                    </p>
+                </div>
+
+                <div class="principles">
+                    <div class="principle">
+                        <strong>Learn continuously</strong>
+                        <span>Build knowledge and keep up with a changing digital world.</span>
+                    </div>
+                    <div class="principle">
+                        <strong>Think responsibly</strong>
+                        <span>Put safety, privacy and ethical practice first.</span>
+                    </div>
+                    <div class="principle">
+                        <strong>Create with purpose</strong>
+                        <span>Explore practical ideas that can make a meaningful difference.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing">
+            <div class="container">
+                <h2>Explore the future with us.</h2>
+                <p>
+                    Follow the journey as NexaSecure Labs continues learning, building
+                    and exploring what is possible with technology.
+                </p>
+                <a href="#home" class="button">Back to top</a>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2026 NexaSecure Labs. All rights reserved.</p>
+        <div class="container footer-inner">
+            <span>© 2026 NexaSecure Labs. All rights reserved.</span>
+            <span>Building a safer digital future.</span>
+        </div>
     </footer>
-
 </body>
 </html>
