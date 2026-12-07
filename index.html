@@ -243,6 +243,27 @@
             margin: 0 auto 23px;
         }
 
+        .contact-section { background: var(--surface); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .contact-item {
+            padding: 22px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+        }
+
+        .contact-item h3 { margin-bottom: 7px; font-size: 1.05rem; }
+        .contact-item p { color: var(--muted); margin-bottom: 10px; font-size: .93rem; }
+        .contact-item a { color: var(--cyan); text-decoration: none; overflow-wrap: anywhere; }
+        .contact-item a:hover { text-decoration: underline; }
+        .social-note { color: var(--muted); margin-top: 18px; font-size: .92rem; }
+
         footer { padding: 25px 0; color: var(--muted); font-size: .88rem; }
 
         .footer-inner {
@@ -258,6 +279,7 @@
             .hero { padding: 85px 0 78px; }
             .cards { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .contact-grid { grid-template-columns: 1fr; }
             .section { padding: 65px 0; }
         }
 
@@ -281,6 +303,7 @@
                 <a href="#focus">Our Focus</a>
                 <a href="#services">Services</a>
                 <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </nav>
         </div>
     </header>
@@ -424,6 +447,40 @@
                         <span>Explore practical ideas that can make a meaningful difference.</span>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="kicker">Get in touch</span>
+                    <h2>Let’s start a conversation.</h2>
+                    <p>Have a question or want to connect with NexaSecure Labs? Reach us through the contact details below.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h3>Business enquiries</h3>
+                        <p>For general questions and business enquiries.</p>
+                        <a href="mailto:support@nexasecurelabs.com">support@nexasecurelabs.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Direct email</h3>
+                        <p>You can also reach the founder directly.</p>
+                        <a href="mailto:jesse.darko@outlook.com">jesse.darko@outlook.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <h3>WhatsApp</h3>
+                        <p>Send us a message on WhatsApp.</p>
+                        <a href="https://wa.me/233554254400" target="_blank" rel="noopener noreferrer">+233 55 425 4400</a>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Social media</h3>
+                        <p>Our official social media pages will be added here when they are ready.</p>
+                        <span>Coming soon</span>
+                    </div>
+                </div>
+                <p class="social-note">Please note: email links open your email application, and the WhatsApp link opens a chat. Social links are not published yet.</p>
             </div>
         </section>
 
