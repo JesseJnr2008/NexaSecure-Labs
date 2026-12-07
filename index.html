@@ -208,6 +208,44 @@
         .card h3 { font-size: 1.15rem; margin-bottom: 9px; }
         .card p { color: var(--muted); font-size: .95rem; }
 
+        .project-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 285px;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            right: -48px;
+            top: -48px;
+            border: 1px solid rgba(53, 215, 242, .13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 18px rgba(53, 215, 242, .025), 0 0 0 36px rgba(53, 215, 242, .02);
+            pointer-events: none;
+        }
+
+        .project-card .project-stage {
+            display: inline-flex;
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 6px 10px;
+            border: 1px solid rgba(53, 215, 242, .25);
+            border-radius: 999px;
+            color: var(--cyan);
+            background: rgba(53, 215, 242, .07);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .project-card h3 { max-width: 240px; }
+        .project-card p { margin-bottom: 20px; }
+
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -435,34 +473,34 @@
                 </div>
 
                 <div class="cards">
-                    <article class="card">
+                    <article class="card project-card">
                         <div class="card-icon" aria-hidden="true">⌑</div>
                         <h3>Cybersecurity Learning Projects</h3>
                         <p>
                             Exploring security fundamentals, online safety and ethical
                             cybersecurity practice through learning exercises and controlled labs.
                         </p>
-                        <p><strong>Stage:</strong> Learning and exploration</p>
+                        <span class="project-stage">Learning and exploration</span>
                     </article>
 
-                    <article class="card">
+                    <article class="card project-card">
                         <div class="card-icon" aria-hidden="true">✳</div>
                         <h3>AI Automation Experiments</h3>
                         <p>
                             Investigating how AI tools and simple automations can support
                             everyday tasks and improve small-business workflows.
                         </p>
-                        <p><strong>Stage:</strong> Exploring ideas</p>
+                        <span class="project-stage">Exploring ideas</span>
                     </article>
 
-                    <article class="card">
+                    <article class="card project-card">
                         <div class="card-icon" aria-hidden="true">⌘</div>
                         <h3>NexaSecure Labs Website</h3>
                         <p>
                             Developing this website as the online home for the initiative,
                             with information about its focus, services and future work.
                         </p>
-                        <p><strong>Stage:</strong> In progress</p>
+                        <span class="project-stage">In progress</span>
                     </article>
                 </div>
             </div>
