@@ -61,6 +61,8 @@
         }
 
         .brand span { color: var(--cyan); }
+        .brand-logo { display: block; width: 205px; height: auto; }
+        .hero-logo { display: block; width: min(620px, 100%); height: auto; margin: 0 0 26px; }
 
         nav { display: flex; align-items: center; gap: 28px; }
 
@@ -297,7 +299,7 @@
 <body>
     <header>
         <div class="container nav-wrap">
-            <a class="brand" href="#home" aria-label="NexaSecure Labs home">NexaSecure <span>Labs</span></a>
+            <a class="brand" href="#home" aria-label="NexaSecure Labs home"><img class="brand-logo" src="assets/nexasecure-logo.svg" alt="NexaSecure Labs"></a>
             <nav aria-label="Main navigation">
                 <a href="#home">Home</a>
                 <a href="#focus">Our Focus</a>
@@ -311,7 +313,7 @@
     <main>
         <section class="hero" id="home">
             <div class="container">
-                <div class="hero-content">
+                <div class="hero-content">\n                    <img class="hero-logo" src="assets/nexasecure-logo.svg" alt="NexaSecure Labs logo">
                     <div class="eyebrow">Cybersecurity · AI · Technology</div>
                     <h1>Building a <span>safer</span> and smarter digital future.</h1>
                     <p>
