@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<title id="title">NexaSecure Labs logo</title><desc id="desc">Blue shield with an N and the NexaSecure Labs wordmark.</desc>
+<defs>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35d7f2"/><stop offset="1" stop-color="#0878ef"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#9fb8d2"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(28 28)" filter="url(#glow)">
+ <path d="M132 8 238 45v92c0 78-43 131-106 166C69 268 26 215 26 137V45Z" fill="#0b2037" stroke="url(#blue)" stroke-width="10"/>
+ <path d="M82 205V87h29l71 79V87h31v118h-28l-72-80v80Z" fill="url(#silver)"/>
+ <path d="M20 142c48-52 145-75 236-44" fill="none" stroke="#35d7f2" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="256" cy="92" r="8" fill="#35d7f2"/>
+</g>
+<text x="330" y="164" fill="#f4f8fc" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="800" letter-spacing="-3">Nexa<tspan fill="#35d7f2">Secure</tspan></text>
+<text x="337" y="239" fill="#f4f8fc" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" letter-spacing="8">LABS</text>
+<path d="M337 265H920" stroke="#168edc" stroke-width="3"/>
+<text x="337" y="310" fill="#a9bacb" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="7">INNOVATE • SECURE • EMPOWER</text>
+</svg>
