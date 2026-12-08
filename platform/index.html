@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="NexaSecure Labs security workspace: practical learning and browser-based security utilities.">
+  <title>Security Workspace | NexaSecure Labs</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html"><img src="../assets/nexasecure-logo.svg" alt="NexaSecure Labs"></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <button class="nav-link active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-view="security"><span>◈</span> Security tools</button>
+        <button class="nav-link" data-view="learning"><span>▤</span> Learning centre</button>
+        <button class="nav-link" data-view="ai"><span>✧</span> AI lab <em>Planned</em></button>
+        <button class="nav-link" data-view="resources"><span>⌑</span> Resources</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Your progress stays in this browser</small></div></div>
+        <a class="back-link" href="../index.html">← Back to main website</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="crumb">NexaSecure Labs <span>/</span> <strong id="currentSection">Overview</strong></div>
+        <div class="top-right"><span class="secure-label"><i></i> Educational workspace</span><div class="avatar" aria-label="NexaSecure Labs">NL</div></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row"><div><p class="eyebrow">SECURITY WORKSPACE</p><h1>Good to have you here.</h1><p class="subheading">A practical space to learn, check and strengthen everyday digital security.</p></div><div class="date-chip" id="todayDate">Your workspace</div></div>
+        <div class="notice"><span>ⓘ</span><p><strong>Learning prototype:</strong> Tools currently run in your browser. They do not scan devices, monitor networks, or provide a professional security assessment.</p></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon cyan">◈</span><div><small>Security utilities</small><strong>2</strong><p>Available in this prototype</p></div></article>
+          <article class="stat-card"><span class="stat-icon purple">▤</span><div><small>Learning modules</small><strong>3</strong><p>Beginner-friendly lessons</p></div></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Lessons completed</small><strong id="completedCount">0</strong><p>Your progress on this browser</p></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Choose where to start</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-open="security"><span class="feature-icon cyan">◈</span><strong>Security tools</strong><p>Check password strength and generate a strong random password locally.</p><span class="card-action">Open tools →</span></button>
+          <button class="feature-card" data-open="learning"><span class="feature-icon purple">▤</span><strong>Learning centre</strong><p>Build practical knowledge about passwords, phishing and account safety.</p><span class="card-action">Start learning →</span></button>
+          <button class="feature-card" data-open="ai"><span class="feature-icon orange">✧</span><strong>AI lab</strong><p>Explore the planned AI assistant and automation workspace.</p><span class="card-action">View roadmap →</span></button>
+        </div>
+        <div class="bottom-grid"><article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR JOURNEY</p><h3>Learning progress</h3></div><span class="pill">Saved on device</span></div><div class="progress-track"><span id="progressBar"></span></div><p class="muted" id="progressText">0 of 3 modules completed</p></article><article class="panel"><p class="eyebrow">PLATFORM STATUS</p><h3>Foundation build</h3><p class="muted">The first workspace foundation is being developed. Account sign-in, cloud storage, live threat intelligence and AI services are not connected yet.</p></article></div>
+      </section>
+
+      <section class="view" id="view-security">
+        <div class="page-heading"><p class="eyebrow">PRACTICAL UTILITIES</p><h1>Security tools</h1><p class="subheading">Small, local-first utilities for everyday account hygiene.</p></div>
+        <div class="tool-grid">
+          <article class="panel tool-panel"><div class="tool-title"><span class="feature-icon cyan">▰</span><div><h2>Password strength checker</h2><p class="muted">Evaluate a password locally in this browser.</p></div></div><label for="passwordInput">Enter a password to check</label><div class="input-wrap"><input id="passwordInput" type="password" autocomplete="off" placeholder="Type a sample password"><button id="togglePassword" class="icon-button" type="button" aria-label="Show password">Show</button></div><div class="strength-track"><span id="strengthBar"></span></div><div class="strength-row"><strong id="strengthLabel">Not checked</strong><span id="strengthScore">—</span></div><ul class="checks" id="passwordChecks"><li>Use 12 or more characters</li><li>Mix uppercase and lowercase letters</li><li>Include numbers and symbols</li><li>Avoid common words and repeated patterns</li></ul><p class="fine-print">Your input is processed in this page only. Do not enter a password you currently use; test with a made-up example. This is an educational estimate, not a guarantee against cracking.</p></article>
+          <article class="panel tool-panel"><div class="tool-title"><span class="feature-icon green">✳</span><div><h2>Secure password generator</h2><p class="muted">Generate a random password using your browser's cryptographic random number generator.</p></div></div><label for="passwordLength">Password length <strong id="lengthValue">20</strong></label><input class="range" id="passwordLength" type="range" min="12" max="40" value="20"><div class="generated-output"><code id="generatedPassword">Select Generate password</code><button id="copyPassword" class="icon-button" type="button">Copy</button></div><button class="primary-button" id="generatePassword" type="button">Generate password</button><p class="fine-print">Generated locally. Copying places it on your clipboard. Store passwords in a reputable password manager; never reuse passwords across accounts.</p><p class="inline-feedback" id="generatorFeedback" aria-live="polite"></p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-learning">
+        <div class="page-heading"><p class="eyebrow">BUILD YOUR KNOWLEDGE</p><h1>Learning centre</h1><p class="subheading">Short, practical lessons for building safer digital habits.</p></div>
+        <div class="lesson-list" id="lessonList">
+          <article class="lesson-card"><div class="lesson-number">01</div><div class="lesson-content"><span class="lesson-tag">ACCOUNT SECURITY · 5 MIN</span><h2>Build stronger passwords</h2><p>Use unique passphrases, a password manager and multi-factor authentication. Length and uniqueness matter more than predictable substitutions.</p><label class="complete-label"><input type="checkbox" data-lesson="passwords"> Mark lesson complete</label></div></article>
+          <article class="lesson-card"><div class="lesson-number">02</div><div class="lesson-content"><span class="lesson-tag">THREAT AWARENESS · 6 MIN</span><h2>Recognise phishing attempts</h2><p>Be cautious with unexpected urgency, requests for credentials, unfamiliar attachments and links. Verify requests through a trusted channel before acting.</p><label class="complete-label"><input type="checkbox" data-lesson="phishing"> Mark lesson complete</label></div></article>
+          <article class="lesson-card"><div class="lesson-number">03</div><div class="lesson-content"><span class="lesson-tag">DEVICE HYGIENE · 4 MIN</span><h2>Keep devices and software updated</h2><p>Install security updates, remove software you no longer need, enable device locks and keep reliable backups of important files.</p><label class="complete-label"><input type="checkbox" data-lesson="updates"> Mark lesson complete</label></div></article>
+        </div>
+        <p class="fine-print">Lessons provide general education. Follow your organisation's policies and seek qualified support for incidents or security assessments.</p>
+      </section>
+
+      <section class="view" id="view-ai">
+        <div class="page-heading"><p class="eyebrow">RESEARCH & AUTOMATION</p><h1>AI lab</h1><p class="subheading">A planned workspace for responsible AI-assisted security learning and productivity.</p></div>
+        <div class="roadmap-card"><div class="roadmap-orb">✧</div><span class="pill amber">Planned · Not connected</span><h2>AI features are on the roadmap</h2><p>We will add AI capabilities only after a secure backend is in place. A provider API key must never be placed in public browser code or committed to this GitHub repository.</p><div class="roadmap-items"><div><span>01</span><section><strong>Security learning assistant</strong><small>Explain security concepts and help users study safely.</small></section><em>Planned</em></div><div><span>02</span><section><strong>Workflow automation lab</strong><small>Explore safe, user-approved productivity automations.</small></section><em>Planned</em></div><div><span>03</span><section><strong>Defensive analysis helper</strong><small>Help interpret user-provided logs and security checklists.</small></section><em>Planned</em></div></div></div>
+      </section>
+
+      <section class="view" id="view-resources">
+        <div class="page-heading"><p class="eyebrow">REFERENCE LIBRARY</p><h1>Resources</h1><p class="subheading">Guides already published on the NexaSecure Labs website.</p></div>
+        <article class="resource-card"><div class="feature-icon cyan">⌑</div><div><span class="lesson-tag">FREE GUIDE · SMALL BUSINESS</span><h2>Small Business Cybersecurity Checklist</h2><p>A practical introduction to account protection, updates, phishing awareness, backups and device security.</p><div class="resource-actions"><a class="secondary-button" href="../guides/small-business-cybersecurity-checklist.html">Read online ↗</a><a class="primary-link" href="../NexaSecure-Labs-Small-Business-Cybersecurity-Checklist.pdf" download>Download PDF ↓</a></div></div></article>
+        <p class="fine-print">Resources are educational and do not replace a professional security assessment.</p>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 NexaSecure Labs</span><span>Built for learning · Use responsibly</span><a href="../privacy-policy.html">Privacy</a></footer>
+    </main>
+  </div>
+</body>
+</html>
