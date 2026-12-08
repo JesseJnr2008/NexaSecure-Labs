@@ -462,6 +462,18 @@
 
         :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
+        @media (max-width: 900px) {
+            .hero-layout { grid-template-columns: 1fr; }
+            .hero-content { max-width: 720px; }
+            .hero-visual { min-height: 420px; }
+            .security-art { max-width: 520px; }
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .about-grid { gap: 30px; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .footer-brand { grid-column: 1 / -1; justify-items: center; text-align: center; }
+        }
+
         @media (max-width: 760px) {
             .nav-wrap { position: relative; }
             .menu-toggle { display: block; }
