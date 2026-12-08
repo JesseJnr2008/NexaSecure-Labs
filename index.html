@@ -438,14 +438,27 @@
         }
         .social-note { color: var(--muted); margin-top: 20px; font-size: .86rem; }
 
-        footer { padding: 25px 0; color: var(--muted); font-size: .88rem; }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
+        footer {
+            padding: 34px 0;
+            color: var(--muted);
+            font-size: .88rem;
+            background: #050d18;
+            border-top: 1px solid var(--line);
         }
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            align-items: center;
+            gap: 22px;
+        }
+        .footer-brand { display: grid; gap: 7px; }
+        .footer-brand img { display: block; width: 175px; height: auto; }
+        .footer-brand p { max-width: 280px; color: #8298aa; font-size: .8rem; line-height: 1.5; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 17px; }
+        .footer-links a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+        .footer-links a:hover { color: var(--cyan); }
+        .footer-meta { display: grid; justify-items: end; gap: 7px; text-align: right; }
+        .footer-meta span:last-child { color: #8298aa; font-size: .8rem; }
 
         :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
@@ -484,6 +497,10 @@
             .project-card { min-height: 410px; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
             .contact-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+            .footer-brand { justify-items: center; }
+            .footer-links { gap: 13px 17px; }
+            .footer-meta { justify-items: center; text-align: center; }
             .section { padding: 65px 0; }
         }
 
@@ -810,9 +827,22 @@
 
     <footer>
         <div class="container footer-inner">
-            <span>© 2026 NexaSecure Labs. All rights reserved.</span>
-            <span><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></span>
-            <span>Building a safer digital future.</span>
+            <div class="footer-brand">
+                <a href="#home" aria-label="NexaSecure Labs home"><img src="assets/nexasecure-logo.svg" alt="NexaSecure Labs"></a>
+                <p>Exploring cybersecurity, AI automation and practical technology.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </nav>
+            <div class="footer-meta">
+                <span>© 2026 NexaSecure Labs. All rights reserved.</span>
+                <span>Building a safer digital future.</span>
+            </div>
         </div>
     </footer>
     <script>
