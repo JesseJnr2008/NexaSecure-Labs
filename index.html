@@ -67,6 +67,25 @@
 
         nav { display: flex; align-items: center; gap: 28px; }
 
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 2px;
+            margin: 5px 0;
+            background: var(--cyan);
+            border-radius: 2px;
+        }
+
         nav a {
             color: var(--muted);
             text-decoration: none;
@@ -317,6 +336,25 @@
         :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
         @media (max-width: 760px) {
+            .nav-wrap { position: relative; }
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 1px);
+                left: 0;
+                right: 0;
+                padding: 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 14px 28px rgba(0, 0, 0, .28);
+            }
+            nav.open { display: flex; }
+            nav a { padding: 11px 9px; }
             .hero { padding: 85px 0 78px; }
             .cards { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -339,7 +377,10 @@
     <header>
         <div class="container nav-wrap">
             <a class="brand" href="#home" aria-label="NexaSecure Labs home"><img class="brand-logo" src="assets/nexasecure-logo.svg" alt="NexaSecure Labs"></a>
-            <nav aria-label="Main navigation">
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-navigation" aria-label="Main navigation">
                 <a href="#home">Home</a>
                 <a href="#focus">Our Focus</a>
                 <a href="#services">Services</a>
@@ -588,5 +629,23 @@
             <span>Building a safer digital future.</span>
         </div>
     </footer>
+    <script>
+        const menuButton = document.querySelector(".menu-toggle");
+        const siteNavigation = document.querySelector("#site-navigation");
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = siteNavigation.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        });
+
+        siteNavigation.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                siteNavigation.classList.remove("open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open navigation menu");
+            });
+        });
+    </script>
 </body>
 </html>
