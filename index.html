@@ -243,6 +243,17 @@
         .card h3 { font-size: 1.15rem; margin-bottom: 9px; }
         .card p { color: var(--muted); font-size: .95rem; }
 
+        .services-section { background: linear-gradient(180deg, rgba(9,26,42,.55), rgba(7,17,31,0)); }
+        .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+        .service-card { min-height: 250px; padding: 27px 29px; display: flex; flex-direction: column; }
+        .service-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .service-card .card-icon { margin-bottom: 0; }
+        .service-number { color: rgba(169,186,203,.48); font-size: .78rem; font-weight: 800; letter-spacing: 1px; }
+        .service-card p { max-width: 480px; }
+        .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--cyan); text-decoration: none; font-size: .88rem; font-weight: 800; }
+        .service-link span { transition: transform .2s ease; }
+        .service-link:hover span { transform: translateX(4px); }
+
         .project-card {
             position: relative;
             display: flex;
@@ -381,6 +392,7 @@
             .chip-top { right: 0; }
             .chip-bottom { left: 0; }
             .cards { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
             .contact-grid { grid-template-columns: 1fr; }
             .section { padding: 65px 0; }
@@ -532,52 +544,44 @@
             </div>
         </section>
 
-        <section class="section" id="services">
+        <section class="section services-section" id="services">
             <div class="container">
                 <div class="section-heading">
                     <span class="kicker">Services & solutions</span>
-                    <h2>Practical technology for a safer digital world.</h2>
+                    <h2>Technology support built around real needs.</h2>
                     <p>
-                        These are the service areas NexaSecure Labs is developing its
-                        knowledge and capabilities around. Get in touch as the project grows.
+                        Explore the areas NexaSecure Labs is currently developing.
+                        Our capabilities are growing through practical learning and project work.
                     </p>
                 </div>
 
-                <div class="cards">
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">⌑</div>
+                <div class="services-grid">
+                    <article class="card service-card">
+                        <div class="service-card-top"><div class="card-icon" aria-hidden="true">◇</div><span class="service-number">01</span></div>
                         <h3>Cybersecurity Awareness</h3>
-                        <p>
-                            Straightforward guidance on safer online habits, common digital
-                            threats, account protection and security fundamentals.
-                        </p>
+                        <p>Understand common online threats, strengthen everyday account safety and build better digital security habits.</p>
+                        <a href="#contact" class="service-link">Discuss this area <span aria-hidden="true">→</span></a>
                     </article>
 
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">✳</div>
+                    <article class="card service-card">
+                        <div class="service-card-top"><div class="card-icon" aria-hidden="true">✳</div><span class="service-number">02</span></div>
                         <h3>AI & Workflow Automation</h3>
-                        <p>
-                            Exploring practical ways to use AI tools and automation to
-                            simplify repetitive tasks and improve everyday workflows.
-                        </p>
+                        <p>Explore how useful AI tools and simple automations can reduce repetitive work and support everyday processes.</p>
+                        <a href="#contact" class="service-link">Discuss this area <span aria-hidden="true">→</span></a>
                     </article>
 
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">⌘</div>
+                    <article class="card service-card">
+                        <div class="service-card-top"><div class="card-icon" aria-hidden="true">⌘</div><span class="service-number">03</span></div>
                         <h3>Web Development</h3>
-                        <p>
-                            Building and learning to create responsive websites and useful
-                            digital experiences for individuals and small businesses.
-                        </p>
+                        <p>Learn and build responsive websites, clear interfaces and practical digital experiences for the web.</p>
+                        <a href="#contact" class="service-link">Discuss this area <span aria-hidden="true">→</span></a>
                     </article>
 
-                    <article class="card">
-                        <div class="card-icon" aria-hidden="true">⚙</div>
+                    <article class="card service-card">
+                        <div class="service-card-top"><div class="card-icon" aria-hidden="true">⚙</div><span class="service-number">04</span></div>
                         <h3>IT Support & Guidance</h3>
-                        <p>
-                            Sharing accessible technology guidance, troubleshooting
-                            resources and practical digital skills.
-                        </p>
+                        <p>Find approachable technology guidance, basic troubleshooting resources and useful digital skills.</p>
+                        <a href="#contact" class="service-link">Discuss this area <span aria-hidden="true">→</span></a>
                     </article>
                 </div>
             </div>
