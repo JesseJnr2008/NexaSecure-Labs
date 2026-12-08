@@ -100,11 +100,38 @@
             overflow: hidden;
             padding: 112px 0 104px;
             background:
-                radial-gradient(ellipse at 80% 25%, rgba(0, 190, 220, .16), transparent 36%),
-                radial-gradient(ellipse at 10% 90%, rgba(35, 104, 180, .15), transparent 34%);
+                radial-gradient(ellipse at 82% 35%, rgba(0, 190, 220, .17), transparent 35%),
+                radial-gradient(ellipse at 8% 90%, rgba(35, 104, 180, .15), transparent 34%);
         }
 
-        .hero-content { max-width: 780px; position: relative; z-index: 1; }
+        .hero-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); align-items: center; gap: 55px; }
+        .hero-content { max-width: 700px; position: relative; z-index: 1; }
+        .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+        .text-link { color: var(--text); text-decoration: none; font-weight: 700; }
+        .text-link span { color: var(--cyan); margin-left: 5px; }
+        .text-link:hover { color: var(--cyan); }
+        .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 32px; color: var(--muted); font-size: .83rem; letter-spacing: .4px; }
+        .hero-note-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+        .hero-visual { min-height: 390px; position: relative; display: grid; place-items: center; }
+        .visual-panel { position: relative; z-index: 1; width: min(100%, 390px); padding: 23px; border: 1px solid rgba(53, 215, 242, .25); border-radius: 18px; background: linear-gradient(145deg, rgba(17, 43, 65, .96), rgba(7, 19, 34, .96)); box-shadow: 0 25px 80px rgba(0, 0, 0, .32), inset 0 1px rgba(255,255,255,.05); }
+        .visual-panel-top { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .66rem; font-weight: 800; letter-spacing: 1.3px; }
+        .visual-mark { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 7px; background: rgba(53, 215, 242, .12); color: var(--cyan); font-size: 1rem; }
+        .visual-dots { margin-left: auto; letter-spacing: 3px; color: #58748a; }
+        .visual-shield { display: grid; place-items: center; width: 126px; height: 145px; margin: 34px auto 17px; clip-path: polygon(50% 0, 94% 17%, 88% 70%, 50% 100%, 12% 70%, 6% 17%); background: linear-gradient(145deg, rgba(53,215,242,.28), rgba(53,215,242,.04)); border: 1px solid var(--cyan); }
+        .visual-shield span { color: var(--cyan); font-size: 4.3rem; text-shadow: 0 0 28px rgba(53,215,242,.55); }
+        .visual-caption { text-align: center; font-size: 1.12rem; font-weight: 800; }
+        .visual-subcaption { text-align: center; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+        .visual-lines { display: flex; gap: 7px; margin: 25px 0 19px; }
+        .visual-lines i { display: block; height: 4px; flex: 1; border-radius: 5px; background: rgba(53,215,242,.16); }
+        .visual-lines i:first-child { background: var(--cyan); }
+        .visual-footer { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); color: #7790a5; font-size: .62rem; font-weight: 800; letter-spacing: 1px; }
+        .visual-status { color: var(--cyan); }
+        .visual-orbit { position: absolute; width: 330px; height: 330px; border: 1px solid rgba(53,215,242,.11); border-radius: 50%; }
+        .orbit-two { width: 410px; height: 410px; border-style: dashed; opacity: .55; }
+        .floating-chip { position: absolute; z-index: 2; padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; background: rgba(13,27,42,.94); box-shadow: 0 12px 30px rgba(0,0,0,.2); color: var(--text); font-size: .78rem; font-weight: 700; }
+        .floating-chip span { color: var(--cyan); margin-right: 7px; }
+        .chip-top { top: 40px; right: -5px; }
+        .chip-bottom { bottom: 42px; left: -5px; }
 
         .eyebrow {
             display: inline-flex;
@@ -356,6 +383,10 @@
             nav.open { display: flex; }
             nav a { padding: 11px 9px; }
             .hero { padding: 85px 0 78px; }
+            .hero-layout { grid-template-columns: 1fr; gap: 35px; }
+            .hero-visual { min-height: 360px; }
+            .chip-top { right: 0; }
+            .chip-bottom { left: 0; }
             .cards { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
             .contact-grid { grid-template-columns: 1fr; }
@@ -393,9 +424,8 @@
 
     <main>
         <section class="hero" id="home">
-            <div class="container">
+            <div class="container hero-layout">
                 <div class="hero-content">
-                    <img class="hero-logo" src="assets/nexasecure-logo.svg" alt="NexaSecure Labs logo">
                     <div class="eyebrow">Cybersecurity · AI · Technology</div>
                     <h1>Building a <span>safer</span> and smarter digital future.</h1>
                     <p>
@@ -403,7 +433,25 @@
                         cybersecurity, intelligent automation and practical digital solutions
                         that help people and businesses navigate an increasingly connected world.
                     </p>
-                    <a href="#focus" class="button">Explore what we do</a>
+                    <div class="hero-actions">
+                        <a href="#focus" class="button">Explore what we do</a>
+                        <a href="#about" class="text-link">Discover NexaSecure <span aria-hidden="true">→</span></a>
+                    </div>
+                    <div class="hero-note"><span class="hero-note-dot"></span> Learning. Building. Securing.</div>
+                </div>
+                <div class="hero-visual" aria-label="Illustrative NexaSecure Labs technology graphic">
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="visual-panel">
+                        <div class="visual-panel-top"><span class="visual-mark">N</span><span>NEXASECURE LABS</span><span class="visual-dots">•••</span></div>
+                        <div class="visual-shield"><span>⌑</span></div>
+                        <div class="visual-caption">A smarter digital future</div>
+                        <div class="visual-subcaption">Security · Intelligence · Innovation</div>
+                        <div class="visual-lines"><i></i><i></i><i></i></div>
+                        <div class="visual-footer"><span>CONCEPT PREVIEW</span><span class="visual-status">● EXPLORING</span></div>
+                    </div>
+                    <div class="floating-chip chip-top"><span>✳</span> AI & Automation</div>
+                    <div class="floating-chip chip-bottom"><span>⌑</span> Cybersecurity</div>
                 </div>
             </div>
         </section>
