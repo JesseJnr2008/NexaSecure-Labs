@@ -289,8 +289,41 @@
             letter-spacing: .2px;
         }
 
-        .project-card h3 { max-width: 240px; }
-        .project-card p { margin-bottom: 20px; }
+        .projects-section { background: linear-gradient(180deg, rgba(7,24,39,.42), transparent); }
+        .projects-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+        .project-card { padding: 15px; min-height: 440px; border-color: rgba(67,145,174,.24); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+        .project-card:hover { transform: translateY(-5px); border-color: rgba(53,215,242,.5); box-shadow: 0 18px 42px rgba(0,0,0,.22), 0 0 24px rgba(0,190,220,.06); }
+        .project-preview { position: relative; min-height: 172px; margin-bottom: 21px; padding: 12px; overflow: hidden; border: 1px solid rgba(53,215,242,.17); border-radius: 10px; background: radial-gradient(ellipse at 50% 100%, rgba(0,190,220,.13), transparent 62%), #071827; }
+        .preview-window-bar { display: flex; align-items: center; gap: 5px; color: #7794a8; font-size: .55rem; letter-spacing: 1px; }
+        .preview-window-bar span { width: 6px; height: 6px; border-radius: 50%; background: #1a8199; }
+        .preview-window-bar b { margin-left: auto; font-size: .55rem; font-weight: 700; }
+        .security-preview-content { display: flex; align-items: center; justify-content: center; gap: 28px; height: 112px; }
+        .preview-shield { display: grid; place-items: center; width: 66px; height: 76px; clip-path: polygon(50% 0, 94% 18%, 86% 70%, 50% 100%, 14% 70%, 6% 18%); background: rgba(0,199,232,.15); outline: 1px solid var(--cyan); color: var(--cyan); font-size: 2rem; text-shadow: 0 0 15px var(--cyan); }
+        .preview-code { display: grid; gap: 8px; width: 38%; }
+        .preview-code i { height: 4px; border-radius: 4px; background: rgba(53,215,242,.28); }
+        .preview-code i:nth-child(2) { width: 75%; background: rgba(53,215,242,.65); }
+        .preview-code i:nth-child(3) { width: 90%; }
+        .preview-code i:nth-child(4) { width: 55%; }
+        .preview-footnote { color: #5c91a8; font-size: .57rem; font-weight: 800; letter-spacing: 1.4px; text-align: center; }
+        .automation-flow { display: flex; align-items: center; justify-content: center; gap: 6px; height: 112px; }
+        .flow-node { display: grid; place-items: center; width: 66px; height: 42px; border: 1px solid rgba(53,215,242,.32); border-radius: 7px; background: rgba(11,48,66,.8); color: #b9d6e3; font-size: .58rem; font-weight: 800; letter-spacing: .6px; }
+        .flow-node-ai { width: 54px; height: 54px; border-radius: 50%; color: var(--cyan); box-shadow: 0 0 22px rgba(0,202,238,.13); }
+        .flow-connector { width: 15px; height: 1px; background: var(--cyan); opacity: .65; }
+        .web-preview-content { margin: 13px auto 8px; padding: 10px; width: 78%; min-height: 93px; border: 1px solid rgba(53,215,242,.2); border-radius: 5px; background: rgba(10,34,52,.9); }
+        .web-preview-nav { width: 100%; height: 5px; margin-bottom: 13px; border-radius: 5px; background: rgba(53,215,242,.28); }
+        .web-preview-heading { width: 63%; height: 9px; margin-bottom: 7px; border-radius: 4px; background: #d2e9f3; }
+        .web-preview-copy { width: 88%; height: 4px; margin-bottom: 4px; border-radius: 4px; background: #4c7185; }
+        .web-preview-button { width: 37px; height: 10px; margin: 8px 0; border-radius: 3px; background: var(--cyan); }
+        .web-preview-cards { display: flex; gap: 5px; }
+        .web-preview-cards i { height: 15px; flex: 1; border: 1px solid rgba(53,215,242,.2); border-radius: 3px; }
+        .project-meta { display: flex; justify-content: space-between; gap: 8px; margin: 0 2px 12px; color: var(--cyan); font-size: .61rem; font-weight: 800; letter-spacing: 1px; }
+        .project-index { color: #6f899b; }
+        .project-card h3 { max-width: 260px; margin: 0 2px 9px; }
+        .project-card p { margin: 0 2px 20px; color: var(--muted); font-size: .9rem; }
+        .project-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: auto 2px 2px; }
+        .project-card .project-stage { margin: 0; }
+        .project-arrow { color: var(--cyan); font-size: 1.2rem; }
+
 
         .about-grid {
             display: grid;
@@ -393,6 +426,8 @@
             .chip-bottom { left: 0; }
             .cards { grid-template-columns: 1fr; }
             .services-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .project-card { min-height: 410px; }
             .about-grid { grid-template-columns: 1fr; gap: 28px; }
             .contact-grid { grid-template-columns: 1fr; }
             .section { padding: 65px 0; }
@@ -588,47 +623,52 @@
         </section>
 
 
-        <section class="section focus-section" id="projects">
+        <section class="section focus-section projects-section" id="projects">
             <div class="container">
                 <div class="section-heading">
-                    <span class="kicker">Our projects</span>
-                    <h2>Learning, building and experimenting.</h2>
+                    <span class="kicker">Selected work & experiments</span>
+                    <h2>Ideas taking shape through practice.</h2>
                     <p>
-                        A growing collection of practical work and learning activities.
-                        Projects are labelled by their current stage so visitors can see
-                        what is being explored and developed.
+                        A look at the areas we're exploring and building. Each item is
+                        labelled clearly so you can see its current stage.
                     </p>
                 </div>
 
-                <div class="cards">
+                <div class="cards projects-grid">
                     <article class="card project-card">
-                        <div class="card-icon" aria-hidden="true">⌑</div>
+                        <div class="project-preview preview-security" aria-hidden="true">
+                            <div class="preview-window-bar"><span></span><span></span><span></span><b>SECURITY LAB</b></div>
+                            <div class="security-preview-content"><div class="preview-shield">◇</div><div class="preview-code"><i></i><i></i><i></i><i></i></div></div>
+                            <div class="preview-footnote">LEARN · TEST · IMPROVE</div>
+                        </div>
+                        <div class="project-meta"><span>CYBERSECURITY</span><span class="project-index">PROJECT 01</span></div>
                         <h3>Cybersecurity Learning Projects</h3>
-                        <p>
-                            Exploring security fundamentals, online safety and ethical
-                            cybersecurity practice through learning exercises and controlled labs.
-                        </p>
-                        <span class="project-stage">Learning and exploration</span>
+                        <p>Exploring security fundamentals, online safety and ethical cybersecurity practice through learning exercises and controlled labs.</p>
+                        <div class="project-bottom"><span class="project-stage">Learning and exploration</span><span class="project-arrow" aria-hidden="true">↗</span></div>
                     </article>
 
                     <article class="card project-card">
-                        <div class="card-icon" aria-hidden="true">✳</div>
+                        <div class="project-preview preview-automation" aria-hidden="true">
+                            <div class="preview-window-bar"><span></span><span></span><span></span><b>WORKFLOW CONCEPT</b></div>
+                            <div class="automation-flow"><div class="flow-node">INPUT</div><div class="flow-connector"></div><div class="flow-node flow-node-ai">AI</div><div class="flow-connector"></div><div class="flow-node">OUTPUT</div></div>
+                            <div class="preview-footnote">SIMPLE IDEAS · SMARTER WORK</div>
+                        </div>
+                        <div class="project-meta"><span>AI & AUTOMATION</span><span class="project-index">PROJECT 02</span></div>
                         <h3>AI Automation Experiments</h3>
-                        <p>
-                            Investigating how AI tools and simple automations can support
-                            everyday tasks and improve small-business workflows.
-                        </p>
-                        <span class="project-stage">Exploring ideas</span>
+                        <p>Investigating how AI tools and simple automations can support everyday tasks and improve small-business workflows.</p>
+                        <div class="project-bottom"><span class="project-stage">Exploring ideas</span><span class="project-arrow" aria-hidden="true">↗</span></div>
                     </article>
 
                     <article class="card project-card">
-                        <div class="card-icon" aria-hidden="true">⌘</div>
+                        <div class="project-preview preview-web" aria-hidden="true">
+                            <div class="preview-window-bar"><span></span><span></span><span></span><b>NEXASECURE LABS</b></div>
+                            <div class="web-preview-content"><div class="web-preview-nav"></div><div class="web-preview-heading"></div><div class="web-preview-copy"></div><div class="web-preview-button"></div><div class="web-preview-cards"><i></i><i></i><i></i></div></div>
+                            <div class="preview-footnote">DESIGN · DEVELOP · REFINE</div>
+                        </div>
+                        <div class="project-meta"><span>WEB DEVELOPMENT</span><span class="project-index">PROJECT 03</span></div>
                         <h3>NexaSecure Labs Website</h3>
-                        <p>
-                            Developing this website as the online home for the initiative,
-                            with information about its focus, services and future work.
-                        </p>
-                        <span class="project-stage">In progress</span>
+                        <p>Developing this website as the online home for the initiative, with information about its focus, services and future work.</p>
+                        <div class="project-bottom"><span class="project-stage">In progress</span><span class="project-arrow" aria-hidden="true">↗</span></div>
                     </article>
                 </div>
             </div>
