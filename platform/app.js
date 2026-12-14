@@ -1,3 +1,7 @@
+/*
+ * NexaSecure Labs - security workspace behaviour.
+ * Load password-core.js before this file (see platform/index.html).
+ */
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
@@ -13,22 +17,27 @@
     $("#mobileMenu").setAttribute("aria-expanded", "false");
     window.scrollTo({top:0,behavior:"smooth"});
   }
+
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
   document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.open)));
+
   $("#mobileMenu").addEventListener("click", () => {
     const open = $("#sidebar").classList.toggle("open");
     $("#mobileMenu").setAttribute("aria-expanded", String(open));
   });
+
   $("#todayDate").textContent = new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(new Date());
 
   const lessonIds = ["passwords","phishing","updates"];
   const storageKey = "nexasecure-learning-progress-v1";
+
   function getProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
       return Array.isArray(saved) ? saved.filter((id) => lessonIds.includes(id)) : [];
     } catch { return []; }
   }
+
   function updateProgress() {
     const completed = getProgress();
     const count = completed.length;
@@ -37,67 +46,149 @@
     $("#progressText").textContent = count + " of " + lessonIds.length + " modules completed";
     document.querySelectorAll("[data-lesson]").forEach((checkbox) => { checkbox.checked = completed.includes(checkbox.dataset.lesson); });
   }
+
   document.querySelectorAll("[data-lesson]").forEach((checkbox) => checkbox.addEventListener("change", () => {
     const completed = new Set(getProgress());
     checkbox.checked ? completed.add(checkbox.dataset.lesson) : completed.delete(checkbox.dataset.lesson);
     try { localStorage.setItem(storageKey, JSON.stringify([...completed])); } catch {}
     updateProgress();
   }));
+
   updateProgress();
 
-  const passwordInput = $("#passwordInput");
-  const checksList = $("#passwordChecks");
-  function assessPassword(value) {
-    const checks = [
-      value.length >= 12,
-      /[a-z]/.test(value) && /[A-Z]/.test(value),
-      /\d/.test(value) && /[^A-Za-z0-9]/.test(value),
-      value.length > 0 && !/(.)\1{2,}/.test(value) && !/password|123456|qwerty|letmein/i.test(value)
-    ];
-    [...checksList.children].forEach((item,index) => item.classList.toggle("pass", checks[index]));
-    const score = checks.filter(Boolean).length;
-    const labels = ["Very weak","Weak","Fair","Good","Stronger"];
-    $("#strengthLabel").textContent = value ? labels[score] : "Not checked";
-    $("#strengthScore").textContent = value ? score + " / 4 checks" : "—";
-    $("#strengthBar").style.width = value ? (score / 4 * 100) + "%" : "0%";
-    $("#strengthBar").style.background = score < 2 ? "#ff7777" : score < 4 ? "#ffb86b" : "#48d6a0";
-  }
-  passwordInput.addEventListener("input", () => assessPassword(passwordInput.value));
-  $("#togglePassword").addEventListener("click", () => {
-    const show = passwordInput.type === "password";
-    passwordInput.type = show ? "text" : "password";
-    $("#togglePassword").textContent = show ? "Hide" : "Show";
-    $("#togglePassword").setAttribute("aria-label", show ? "Hide password" : "Show password");
-  });
+  /* ==================================================================== *
+   * Password tools
+   *
+   * Privacy: nothing typed into the checker, and nothing generated, is sent
+   * anywhere or written to localStorage / sessionStorage / cookies. Values
+   * live only in the two input/output elements and are cleared when the page
+   * is hidden or navigated away from. The learning-progress key above is the
+   * only thing this page stores, and it holds lesson ids only.
+   * ==================================================================== */
 
+  const core = window.NexaPasswordCore;
+  const passwordInput = $("#passwordInput");
+  const toggleButton = $("#togglePassword");
   const lengthInput = $("#passwordLength");
-  lengthInput.addEventListener("input", () => { $("#lengthValue").textContent = lengthInput.value; });
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+";
-  function generateSecurePassword(length) {
-    if (!window.crypto || !window.crypto.getRandomValues) throw new Error("Secure random generation is not available in this browser.");
-    const bytes = new Uint32Array(length);
-    window.crypto.getRandomValues(bytes);
-    return Array.from(bytes, (number) => alphabet[number % alphabet.length]).join("");
+  const generatedOutput = $("#generatedPassword");
+  const generatorFeedback = $("#generatorFeedback");
+  const GENERATED_PLACEHOLDER = "Select Generate password";
+
+  function disablePasswordTools(message) {
+    ["#passwordInput", "#togglePassword", "#passwordLength", "#generatePassword", "#copyPassword"].forEach((selector) => {
+      const element = $(selector);
+      if (element) element.disabled = true;
+    });
+    generatorFeedback.textContent = message;
   }
-  $("#generatePassword").addEventListener("click", () => {
-    try {
-      $("#generatedPassword").textContent = generateSecurePassword(Number(lengthInput.value));
-      $("#generatorFeedback").textContent = "New password generated on this device.";
-    } catch (error) {
-      $("#generatorFeedback").textContent = error.message;
+
+  if (!core) {
+    // password-core.js failed to load (blocked, 404, offline cache): fail closed and say so.
+    disablePasswordTools("Password tools could not be loaded. Please reload the page.");
+  } else {
+    initPasswordTools();
+  }
+
+  function initPasswordTools() {
+    const checksList = $("#passwordChecks");
+    const strengthBar = $("#strengthBar");
+    const BAR_COLORS = ["#ff7777", "#ff7777", "#ffb86b", "#48d6a0", "#48d6a0"];
+
+    // Hardening applied from script so the HTML needs only the extra <script> tag.
+    passwordInput.maxLength = core.MAX_ANALYSIS_LENGTH;
+    passwordInput.setAttribute("autocomplete", "off");
+    passwordInput.setAttribute("autocapitalize", "off");
+    passwordInput.setAttribute("autocorrect", "off");
+    passwordInput.setAttribute("spellcheck", "false");
+
+    // Findings text (created here so index.html does not need a new element).
+    const findingsEl = document.createElement("p");
+    findingsEl.className = "fine-print";
+    findingsEl.id = "passwordFindings";
+    findingsEl.setAttribute("aria-live", "polite");
+    checksList.insertAdjacentElement("afterend", findingsEl);
+
+    let findingsTimer = 0;
+    function showFindings(findings) {
+      // Debounced so screen readers are not interrupted on every keystroke.
+      window.clearTimeout(findingsTimer);
+      findingsTimer = window.setTimeout(() => {
+        findingsEl.textContent = findings.map((finding) => finding.message).join(" ");
+      }, 400);
     }
-  });
-  $("#copyPassword").addEventListener("click", async () => {
-    const value = $("#generatedPassword").textContent;
-    if (!value || value === "Select Generate password") {
-      $("#generatorFeedback").textContent = "Generate a password first.";
-      return;
+
+    function renderAssessment(result) {
+      [...checksList.children].forEach((item, index) => item.classList.toggle("pass", Boolean(result.checks[index])));
+      $("#strengthLabel").textContent = result.label;
+      $("#strengthScore").textContent = result.empty ? "—" : result.passed + " / 4 checks";
+      strengthBar.style.width = (result.score / 4 * 100) + "%";
+      strengthBar.style.background = BAR_COLORS[result.score];
+      showFindings(result.findings);
     }
-    try {
-      await navigator.clipboard.writeText(value);
-      $("#generatorFeedback").textContent = "Copied to clipboard.";
-    } catch {
-      $("#generatorFeedback").textContent = "Clipboard access was blocked. Select and copy the password manually.";
+
+    function checkPasswordInput() {
+      renderAssessment(core.assessPassword(passwordInput.value));
     }
-  });
+
+    passwordInput.addEventListener("input", checkPasswordInput);
+
+    toggleButton.addEventListener("click", () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      toggleButton.textContent = show ? "Hide" : "Show";
+      toggleButton.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
+    lengthInput.addEventListener("input", () => { $("#lengthValue").textContent = lengthInput.value; });
+
+    $("#generatePassword").addEventListener("click", () => {
+      try {
+        generatedOutput.textContent = core.generatePassword(Number(lengthInput.value));
+        generatorFeedback.textContent = "New password generated on this device.";
+      } catch (error) {
+        // Core error messages are fixed strings and never contain password data.
+        generatorFeedback.textContent = error.message;
+      }
+    });
+
+    $("#copyPassword").addEventListener("click", async () => {
+      const value = generatedOutput.textContent;
+      if (!value || value === GENERATED_PLACEHOLDER) {
+        generatorFeedback.textContent = "Generate a password first.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        generatorFeedback.textContent = "Copied to clipboard.";
+      } catch {
+        generatorFeedback.textContent = "Clipboard access was blocked. Select and copy the password manually.";
+      }
+    });
+
+    // Clear sensitive values when the page is hidden or put into the back/forward cache.
+    function clearSensitiveFields() {
+      passwordInput.value = "";
+      passwordInput.type = "password";
+      toggleButton.textContent = "Show";
+      toggleButton.setAttribute("aria-label", "Show password");
+      generatedOutput.textContent = GENERATED_PLACEHOLDER;
+      generatorFeedback.textContent = "";
+      window.clearTimeout(findingsTimer);
+      findingsEl.textContent = "";
+      renderAssessment(core.assessPassword(""));
+    }
+    window.addEventListener("pagehide", clearSensitiveFields);
+    const AWAY_CLEAR_MS = 60 * 1000;
+    let hiddenSince = null;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        hiddenSince = Date.now();
+        return;
+      }
+      if (hiddenSince !== null && Date.now() - hiddenSince >= AWAY_CLEAR_MS) clearSensitiveFields();
+      hiddenSince = null;
+    });
+
+    checkPasswordInput();
+  }
 })();
