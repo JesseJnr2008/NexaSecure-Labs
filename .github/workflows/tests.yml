@@ -1,0 +1,22 @@
+# PROPOSED - not committed. Runs the password-core regression tests on every
+# pull request and on pushes to main. No dependencies are installed.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  password-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run regression tests
+        run: node --test platform/tests/password-core.test.js
