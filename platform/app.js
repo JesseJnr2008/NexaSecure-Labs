@@ -1,13 +1,6 @@
 /*
- * PROPOSED replacement for platform/app.js (Priority 1). Not integrated.
- *
- * Everything above the "Password tools" section is the existing app.js logic,
- * unchanged apart from indentation. The password section now delegates to
- * window.NexaPasswordCore (platform/password-core.js), which must be loaded
- * first: <script src="password-core.js" defer></script> before app.js.
- *
- * Review tip (indentation differs from the original, so ignore whitespace):
- *   git diff --no-index -w platform/app.js platform/app.proposed.js
+ * NexaSecure Labs - security workspace behaviour.
+ * Load password-core.js before this file (see platform/index.html).
  */
 (() => {
   "use strict";
@@ -64,7 +57,7 @@
   updateProgress();
 
   /* ==================================================================== *
-   * Password tools (CHANGED)
+   * Password tools
    *
    * Privacy: nothing typed into the checker, and nothing generated, is sent
    * anywhere or written to localStorage / sessionStorage / cookies. Values
@@ -185,8 +178,15 @@
       renderAssessment(core.assessPassword(""));
     }
     window.addEventListener("pagehide", clearSensitiveFields);
+    const AWAY_CLEAR_MS = 60 * 1000;
+    let hiddenSince = null;
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) clearSensitiveFields();
+      if (document.hidden) {
+        hiddenSince = Date.now();
+        return;
+      }
+      if (hiddenSince !== null && Date.now() - hiddenSince >= AWAY_CLEAR_MS) clearSensitiveFields();
+      hiddenSince = null;
     });
 
     checkPasswordInput();
