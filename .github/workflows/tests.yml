@@ -1,5 +1,4 @@
-# PROPOSED - not committed. Runs the password-core regression tests on every
-# pull request and on pushes to main. No dependencies are installed.
+# Password-core regression tests; no dependencies installed.
 name: tests
 
 on:
@@ -13,10 +12,16 @@ permissions:
 jobs:
   password-core:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node-version: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ matrix.node-version }}
       - name: Run regression tests
         run: node --test platform/tests/password-core.test.js
