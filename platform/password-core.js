@@ -1,6 +1,6 @@
 /*!
  * NexaSecure Labs - password-core.js
- * STATUS: PROPOSED (Priority 1). Not integrated, committed or deployed.
+ * Password security module.
  *
  * Pure logic for the Security tools: secure password generation and an
  * educational password assessment. No page access, no network, no storage.
